@@ -1,0 +1,225 @@
+{
+  "info": {
+    "name": "iXINGON Headless API",
+    "_postman_id": "8b8f3762-a946-4a73-baa8-6e8e54e5f3db",
+    "description": "Postman collection for testing the iXINGON headless WordPress APIs.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get Site Settings",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/ixg/v1/site?locale=en",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "ixg",
+            "v1",
+            "site"
+          ],
+          "query": [
+            {
+              "key": "locale",
+              "value": "en"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Home Page EN",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/ixg/v1/pages/home?locale=en",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "ixg",
+            "v1",
+            "pages",
+            "home"
+          ],
+          "query": [
+            {
+              "key": "locale",
+              "value": "en"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Home Page ZH",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/ixg/v1/pages/home?locale=zh",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "ixg",
+            "v1",
+            "pages",
+            "home"
+          ],
+          "query": [
+            {
+              "key": "locale",
+              "value": "zh"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Posts",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/ixg/v1/posts?locale=en",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "ixg",
+            "v1",
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "locale",
+              "value": "en"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Post Detail",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/ixg/v1/posts/how-to-evaluate-industrial-aluminum-suppliers?locale=en",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "ixg",
+            "v1",
+            "posts",
+            "how-to-evaluate-industrial-aluminum-suppliers"
+          ],
+          "query": [
+            {
+              "key": "locale",
+              "value": "en"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Featured Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/ixg/v1/featured-products?locale=en",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "ixg",
+            "v1",
+            "featured-products"
+          ],
+          "query": [
+            {
+              "key": "locale",
+              "value": "en"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Inquiry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"company\": \"ACME Industrial\",\n  \"country\": \"Germany\",\n  \"detail\": \"We need custom aluminum profiles for a modular automation line.\",\n  \"locale\": \"en\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/ixg/v1/inquiry",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "ixg",
+            "v1",
+            "inquiry"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create Newsletter",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"subscriber@example.com\",\n  \"locale\": \"zh\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/wp-json/ixg/v1/newsletter",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "wp-json",
+            "ixg",
+            "v1",
+            "newsletter"
+          ]
+        }
+      }
+    }
+  ]
+}
