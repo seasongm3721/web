@@ -46,13 +46,58 @@
 
 ## 本地启动
 
+推荐环境：
+
+- Windows 10 / 11
+- Docker Desktop（启用 `WSL 2` backend）
+- VS Code
+- Git for Windows（可选，用于运行 `Git Bash`）
+
+### Windows 快速启动
+
+1. 复制环境变量文件：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+2. `.env.example` 已默认指向本地地址；如果你已有 `.env`，请确认至少这几项为本地值：
+
+```env
+APP_URL=http://localhost
+APP_DOMAIN=localhost
+NEXT_PUBLIC_SITE_URL=http://localhost
+```
+
+3. 启动容器：
+
+```powershell
+docker compose up -d --build
+```
+
+4. 初始化 WordPress：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\wp-install.ps1
+```
+
+5. 初始化完成后访问：
+
+- 前台：`http://localhost/`
+- 后台：`http://localhost/cms/wp-admin/`
+- 接口：`http://localhost/wp-json/ixg/v1/site?locale=en`
+
+### Bash / Linux 启动
+
+如果你使用 `Git Bash`、WSL 或 Linux/macOS，也可以按下面的方式启动：
+
 1. 复制环境变量文件：
 
 ```bash
 cp .env.example .env
 ```
 
-2. 修改 `.env` 中的域名、数据库、管理员账号等配置。
+2. 按需修改 `.env` 中的域名、数据库、管理员账号等配置。
 
 3. 启动容器：
 
@@ -71,6 +116,15 @@ chmod +x scripts/wp-install.sh
 
 - 前台：`http://localhost/`
 - 后台：`http://localhost/cms/wp-admin/`
+- 接口：`http://localhost/wp-json/ixg/v1/site?locale=en`
+
+### 只打开代码
+
+如果你现在只是想看代码、不启动服务：
+
+```powershell
+code D:\project\web
+```
 
 ## 推荐生产插件
 
@@ -313,7 +367,7 @@ GET /wp-json/ixg/v1/featured-products?locale=zh
 优先检查：
 
 - 容器是否启动成功
-- 是否已经执行 `scripts/wp-install.sh`
+- 是否已经执行 `scripts/wp-install.sh` 或 `scripts/wp-install.ps1`
 - Nginx 是否正确转发 `/wp-json`
 
 ### 2. `500 Internal Server Error`
@@ -338,6 +392,23 @@ GET /wp-json/ixg/v1/featured-products?locale=zh
 - 对应 `pageKey` 是否存在
 - 页面是否已按 `ixg_language` 分类标记 `en` 或 `zh`
 - 插件初始化内容是否已成功写入
+
+### 5. Windows 下找不到 `docker`
+
+优先检查：
+
+- Docker Desktop 是否已经安装
+- Docker Desktop 是否已经启动完成
+- `WSL 2` backend 是否启用
+- 重开一个 PowerShell 窗口再试一次
+
+### 6. 本机 `80` 端口被占用
+
+优先检查：
+
+- 是否有 IIS、Apache、Nginx 或其他本地服务占用了 `80`
+- 使用 `netstat -ano | findstr :80` 查看占用进程
+- 释放 `80` 端口后重新执行 `docker compose up -d --build`
 
 ## 生产部署
 

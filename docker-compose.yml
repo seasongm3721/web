@@ -35,6 +35,10 @@ services:
       WORDPRESS_CONFIG_EXTRA: |
         define('WP_HOME', '${APP_URL}/cms');
         define('WP_SITEURL', '${APP_URL}/cms');
+        define('COOKIEPATH', '/');
+        define('SITECOOKIEPATH', '/');
+        define('ADMIN_COOKIE_PATH', '/');
+        define('PLUGINS_COOKIE_PATH', '/');
         define('FS_METHOD', 'direct');
     volumes:
       - wordpress_data:/var/www/html
